@@ -40,7 +40,7 @@ Transaction features use only earlier events for amount baselines, sender bursts
 
 The dataset contains no confirmed fraud labels. TRACE Lite therefore does not claim calibrated fraud probabilities, accuracy, precision, recall, an optimised threshold, or proof of wrongdoing. A high score is a triage signal only; all findings require human review. The app does not block accounts or make enforcement decisions.
 
-See [methodology](docs/METHODOLOGY.md), [architecture](docs/ARCHITECTURE.md), [demo script](submission/DEMO_SCRIPT.md), and [slide outline](submission/SLIDE_OUTLINE.md).
+See [methodology](docs/METHODOLOGY.md), [architecture](docs/ARCHITECTURE.md), [research notes](docs/RESEARCH_FINDINGS.md), [five-page case report](submission/TRACE_Lite_Submission.pdf), [demo script](submission/DEMO_SCRIPT.md), and [slide outline](submission/SLIDE_OUTLINE.md).
 
 ## Deployment
 Deploy as a Streamlit Community Cloud app using branch `main` and entry point `app.py`. A live deployment URL is not claimed until deployment and signed-out-browser verification have actually been completed.
