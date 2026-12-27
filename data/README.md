@@ -1,0 +1,2 @@
+# Dataset
+transactions.csv is the case dataset supplied for TRACE Lite. Keep the source dataset unchanged. Derived analysis output belongs in the repository-root results.csv and must be reproducible from the source file.
