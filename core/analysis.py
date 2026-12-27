@@ -7,7 +7,7 @@ import pandas as pd
 REQUIRED=["transaction_id","timestamp","sender_account","receiver_account","amount","channel","city","sender_account_age_days"]
 
 def load_and_score(source):
-    df=pd.read_csv(source)
+    df=source.copy() if isinstance(source, pd.DataFrame) else pd.read_csv(source)
     missing=[c for c in REQUIRED if c not in df.columns]
     if missing: raise ValueError("Отсутствуют обязательные столбцы: "+", ".join(missing))
     issues=[]
