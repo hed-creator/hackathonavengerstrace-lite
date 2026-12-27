@@ -1,0 +1,130 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 937 >>
+stream
+BT /F2 18 Tf 52 740 Td (TRACE LITE — EXECUTIVE SUMMARY) Tj ET
+BT /F1 11 Tf 52 710 Td (QUATATHON 2027 | CASE 2) Tj ET
+BT /F1 11 Tf 52 672 Td (Transaction Risk Analysis & Connection Explorer) Tj ET
+BT /F1 11 Tf 52 635 Td (TRACE Lite is an explainable analyst workspace for validating transaction data,) Tj ET
+BT /F1 11 Tf 52 612 Td (prioritising operations for human review, exploring account behaviour and visualising) Tj ET
+BT /F1 11 Tf 52 589 Td (directed money flows.) Tj ET
+BT /F1 11 Tf 52 552 Td (The application is decision support. A score is a triage signal; it is not a fraud) Tj ET
+BT /F1 11 Tf 52 529 Td (probability, a finding of guilt or an automated enforcement instruction.) Tj ET
+BT /F1 11 Tf 52 492 Td (Repository contents include the Streamlit application, analytical core, organizer) Tj ET
+BT /F1 11 Tf 52 469 Td (dataset, reproducibility script, tests and documentation.) Tj ET
+BT /F1 9 Tf 520 28 Td (Page 1 / 5) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 915 >>
+stream
+BT /F2 18 Tf 52 740 Td (DATA & QUALITY) Tj ET
+BT /F1 11 Tf 52 710 Td (Expected transaction schema) Tj ET
+BT /F1 11 Tf 52 672 Td (transaction_id | timestamp | sender_account | receiver_account | amount | channel | city) Tj ET
+BT /F1 11 Tf 52 649 Td (| sender_account_age_days) Tj ET
+BT /F1 11 Tf 52 612 Td (The pipeline checks required columns, timestamp parsing, numeric values, missing) Tj ET
+BT /F1 11 Tf 52 589 Td (identifiers, duplicate IDs, negative values and self-transfers.) Tj ET
+BT /F1 11 Tf 52 552 Td (The source CSV is kept separate from derived output. results.csv follows the exact) Tj ET
+BT /F1 11 Tf 52 529 Td (two-column contract: transaction_id,risk_score.) Tj ET
+BT /F1 11 Tf 52 492 Td (Missing information must remain explicit. The application must not invent average values) Tj ET
+BT /F1 11 Tf 52 469 Td (or fabricate missing business indicators.) Tj ET
+BT /F1 9 Tf 520 28 Td (Page 2 / 5) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 980 >>
+stream
+BT /F2 18 Tf 52 740 Td (EXPLAINABLE TRANSACTION RISK) Tj ET
+BT /F1 11 Tf 52 710 Td (Score range: 0–100) Tj ET
+BT /F1 11 Tf 52 672 Td (Signals: unusual amount | sender burst | repeated directed pair | young sender |) Tj ET
+BT /F1 11 Tf 52 649 Td (conditional night context) Tj ET
+BT /F1 11 Tf 52 612 Td (Amount outliers use a robust median/MAD baseline from the sender's earlier events. Burst) Tj ET
+BT /F1 11 Tf 52 589 Td (activity uses earlier events in a rolling one-hour window. Repeated-pair counts include) Tj ET
+BT /F1 11 Tf 52 566 Td (only prior transfers.) Tj ET
+BT /F1 11 Tf 52 529 Td (Configured bands: Low 0–39, Medium 40–69, High 70–100. These are prioritisation bands,) Tj ET
+BT /F1 11 Tf 52 506 Td (not calibrated probabilities.) Tj ET
+BT /F1 11 Tf 52 469 Td (Prior-only feature calculation reduces look-ahead leakage. Each transaction displays the) Tj ET
+BT /F1 11 Tf 52 446 Td (active signals and their contribution.) Tj ET
+BT /F1 9 Tf 520 28 Td (Page 3 / 5) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 980 >>
+stream
+BT /F2 18 Tf 52 740 Td (ACCOUNT & NETWORK INTELLIGENCE) Tj ET
+BT /F1 11 Tf 52 710 Td (Separate account-level assessment) Tj ET
+BT /F1 11 Tf 52 672 Td (Account scores aggregate related high-risk activity, activity volume and counterparty) Tj ET
+BT /F1 11 Tf 52 649 Td (concentration. They are not copied from the maximum transaction score.) Tj ET
+BT /F1 11 Tf 52 612 Td (The network is directed: sender accounts point to receiver accounts. Aggregated edges) Tj ET
+BT /F1 11 Tf 52 589 Td (summarise the transfer volume between account pairs.) Tj ET
+BT /F1 11 Tf 52 552 Td (Candidate chains require forward timestamps and a bounded gap between consecutive) Tj ET
+BT /F1 11 Tf 52 529 Td (transfers. They are post-hoc leads, not evidence of intent or coordination.) Tj ET
+BT /F1 11 Tf 52 492 Td (sender_account_age_days belongs to the sender in each row and is not automatically) Tj ET
+BT /F1 11 Tf 52 469 Td (attributed to the receiver.) Tj ET
+BT /F1 9 Tf 520 28 Td (Page 4 / 5) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 908 >>
+stream
+BT /F2 18 Tf 52 740 Td (TESTING, LIMITATIONS & HANDOFF) Tj ET
+BT /F1 11 Tf 52 710 Td (Reproducible workflow) Tj ET
+BT /F1 11 Tf 52 672 Td (Install: python -m pip install -r requirements.txt | Run: streamlit run app.py) Tj ET
+BT /F1 11 Tf 52 635 Td (Reproduce: python scripts/reproduce_results.py | Test: python -m pytest -q | GitHub) Tj ET
+BT /F1 11 Tf 52 612 Td (Actions runs checks on pushes and pull requests.) Tj ET
+BT /F1 11 Tf 52 575 Td (No adjudicated ground-truth labels are supplied. Therefore accuracy, precision, recall,) Tj ET
+BT /F1 11 Tf 52 552 Td (ROC-AUC, calibrated fraud probabilities and an optimised threshold are not claimed.) Tj ET
+BT /F1 11 Tf 52 515 Td (The team must still verify live hosting, record and upload a demo video within the event) Tj ET
+BT /F1 11 Tf 52 492 Td (limit, and confirm submission links in the participant portal.) Tj ET
+BT /F1 9 Tf 520 28 Td (Page 5 / 5) Tj ET
+endstream
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000141 00000 n 
+0000000211 00000 n 
+0000000286 00000 n 
+0000000422 00000 n 
+0000001410 00000 n 
+0000001546 00000 n 
+0000002512 00000 n 
+0000002649 00000 n 
+0000003681 00000 n 
+0000003819 00000 n 
+0000004851 00000 n 
+0000004989 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R >>
+startxref
+5949
+%%EOF
