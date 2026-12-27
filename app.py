@@ -28,6 +28,8 @@ page=st.sidebar.radio("Раздел",pages)
 st.sidebar.caption(f"Проверка данных: {'OK' if validation['valid'] else 'есть замечания'}")
 if not validation["valid"]:
     for issue in validation["issues"]: st.sidebar.warning(issue)
+    st.error("Исправьте ошибки CSV или загрузите корректный файл, прежде чем продолжить анализ.")
+    st.stop()
 if page=="Обзор":
     st.header("Панель мониторинга")
     c1,c2,c3,c4=st.columns(4)
@@ -75,7 +77,8 @@ elif page=="Граф переводов":
         for u,v in G.edges():
             edge_x += [pos[u][0],pos[v][0],None];edge_y += [pos[u][1],pos[v][1],None]
         node_x=[pos[n][0] for n in G.nodes];node_y=[pos[n][1] for n in G.nodes]
-        fig=px.scatter(x=node_x,y=node_y,hover_name=list(G.nodes),labels={"x":"","y":""})
+        node_frame=pd.DataFrame({"account":list(G.nodes),"x":node_x,"y":node_y})
+        fig=px.scatter(node_frame,x="x",y="y",hover_name="account",labels={"x":"","y":""})
         fig.add_scatter(x=edge_x,y=edge_y,mode="lines",line=dict(width=1,color="#4b83a8"),hoverinfo="skip")
         fig.update_layout(showlegend=False,xaxis_visible=False,yaxis_visible=False)
         st.plotly_chart(fig,use_container_width=True)
