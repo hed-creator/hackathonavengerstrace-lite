@@ -1,7 +1,11 @@
 from pathlib import Path
-from core.analysis import load_and_score
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from core.analysis import load_and_score
+
 data = ROOT / "data" / "transactions.csv"
 df, report = load_and_score(data)
 if not report["valid"]:
